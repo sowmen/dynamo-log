@@ -1,0 +1,577 @@
+Script started on 2025-08-14 12:04:14+00:00 [TERM="xterm" TTY="/dev/pts/0" COLUMNS="230" LINES="45"]
+[?2004h]0;root@colglx3107: /proj/gpu_d_09023/verailogger/build_experiments/dynamo/components/backends/trtllmroot@colglx3107:/proj/gpu_d_09023/verailogger/build_experiments/dynamo/components/backends/trtllm# ./launch/gpt_oss_disagg.sh 
+[?2004l
+[2m2025-08-14T12:10:31.173657Z[0m [32m INFO[0m [2mclear_namespace.clear_namespace[0m[2m:[0m Cleared /dynamo in EtcdKvCache   
+[2m2025-08-14T12:10:31.319944Z[0m [32m INFO[0m [2mdynamo_llm::entrypoint::input::http[0m[2m:[0m Watching for remote model at models
+[2m2025-08-14T12:10:31.320688Z[0m [32m INFO[0m [2mdynamo_llm::http::service::service_v2[0m[2m:[0m Starting HTTP service on: 0.0.0.0:8000 [3maddress[0m[2m=[0m"0.0.0.0:8000"
+[2025-08-14 12:10:45] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+[2025-08-14 12:10:45] INFO config.py:66: Polars version 1.25.2 available.
+[2025-08-14 12:10:45] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+[2025-08-14 12:10:45] INFO config.py:66: Polars version 1.25.2 available.
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:36: UserWarning: transformers version 4.55.0.dev1 is incompatible with nvidia-modelopt and may cause issues. Please install recommended version with `pip install nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:36: UserWarning: transformers version 4.55.0.dev1 is incompatible with nvidia-modelopt and may cause issues. Please install recommended version with `pip install nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+2025-08-14 12:10:48,893 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+2025-08-14 12:10:48,893 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+[TensorRT-LLM] TensorRT-LLM version: 1.0.0rc5
+[TensorRT-LLM] TensorRT-LLM version: 1.0.0rc5
+[2m2025-08-14T12:10:49.015259Z[0m [32m INFO[0m [2mmain.worker[0m[2m:[0m Signal handlers set up for graceful shutdown   
+[2m2025-08-14T12:10:49.015352Z[0m [32m INFO[0m [2mmain.worker[0m[2m:[0m Signal handlers set up for graceful shutdown   
+[2m2025-08-14T12:10:49.016415Z[0m [32m INFO[0m [2mmain.init[0m[2m:[0m Initializing the worker with config: Config(namespace=dynamo, component=tensorrt_llm, endpoint=generate, model_path=/nobackup_pfs/gpu_d_09023_t21/models/gpt-oss-120b, served_model_name=gpt-oss-120b, tensor_parallel_size=4, pipeline_parallel_size=1, expert_parallel_size=4, kv_block_size=32, gpus_per_node=None, max_batch_size=32, max_num_tokens=20000, max_seq_len=None, max_beam_width=1, free_gpu_memory_fraction=0.9, extra_engine_args=engine_configs/gpt_oss/prefill.yaml, migration_limit=0, publish_events_and_metrics=False, disaggregation_mode=DisaggregationMode.PREFILL, disaggregation_strategy=DisaggregationStrategy.PREFILL_FIRST, next_endpoint=dyn://dynamo.tensorrt_llm_next.generate)   
+[2m2025-08-14T12:10:49.016458Z[0m [32m INFO[0m [2mmain.init[0m[2m:[0m Initializing next worker client for endpoint: dyn://dynamo.tensorrt_llm_next.generate   
+[2m2025-08-14T12:10:49.016488Z[0m [32m INFO[0m [2mmain.init[0m[2m:[0m Initializing the worker with config: Config(namespace=dynamo, component=tensorrt_llm_next, endpoint=generate, model_path=/nobackup_pfs/gpu_d_09023_t21/models/gpt-oss-120b, served_model_name=gpt-oss-120b, tensor_parallel_size=4, pipeline_parallel_size=1, expert_parallel_size=4, kv_block_size=32, gpus_per_node=None, max_batch_size=256, max_num_tokens=16384, max_seq_len=None, max_beam_width=1, free_gpu_memory_fraction=0.9, extra_engine_args=engine_configs/gpt_oss/decode.yaml, migration_limit=0, publish_events_and_metrics=False, disaggregation_mode=DisaggregationMode.DECODE, disaggregation_strategy=DisaggregationStrategy.PREFILL_FIRST, next_endpoint=)   
+[2m2025-08-14T12:10:49.022276Z[0m [32m INFO[0m [2mmain.init[0m[2m:[0m TensorRT-LLM engine args: {'model': '/nobackup_pfs/gpu_d_09023_t21/models/gpt-oss-120b', 'scheduler_config': SchedulerConfig(capacity_scheduler_policy=<CapacitySchedulerPolicy.GUARANTEED_NO_EVICT: 'GUARANTEED_NO_EVICT'>, context_chunking_policy=None, dynamic_batch_config=DynamicBatchConfig(enable_batch_size_tuning=True, enable_max_num_tokens_tuning=False, dynamic_batch_moving_average_window=128)), 'tensor_parallel_size': 4, 'pipeline_parallel_size': 1, 'moe_expert_parallel_size': 4, 'backend': 'pytorch', 'skip_tokenizer_init': True, 'build_config': BuildConfig(max_input_len=1024, max_seq_len=None, opt_batch_size=8, max_batch_size=256, max_beam_width=1, max_num_tokens=16384, opt_num_tokens=None, max_prompt_embedding_table_size=0, kv_cache_type=None, gather_context_logits=False, gather_generation_logits=False, strongly_typed=True, force_num_profiles=None, profiling_verbosity='layer_names_only', enable_debug_output=False, max_draft_len=0, speculative_decoding_mode=<SpeculativeDecodingMode.NONE: 1>, use_refit=False, input_timing_cache=None, output_timing_cache='model.cache', lora_config=LoraConfig(lora_dir=[], lora_ckpt_source='hf', max_lora_rank=64, lora_target_modules=[], trtllm_modules_to_hf_modules={}, max_loras=None, max_cpu_loras=None), auto_parallel_config=AutoParallelConfig(world_size=1, gpus_per_node=8, cluster_key=None, cluster_info=None, sharding_cost_model=<CostModel.ALPHA_BETA: 'alpha_beta'>, comm_cost_model=<CostModel.ALPHA_BETA: 'alpha_beta'>, enable_pipeline_parallelism=False, enable_shard_unbalanced_shape=False, enable_shard_dynamic_shape=False, enable_reduce_scatter=True, builder_flags=None, debug_mode=False, infer_shape=True, validation_mode=False, same_buffer_io={}, same_spec_io={}, sharded_io_allowlist=[], fill_weights=False, parallel_config_cache=None, profile_cache=None, dump_path=None, debug_outputs=[]), weight_sparsity=False, weight_streaming=False, plugin_config=PluginConfig(_dtype='float16', _bert_attention_plugin='auto', _gpt_attention_plugin='auto', _gemm_plugin=None, _explicitly_disable_gemm_plugin=False, _gemm_swiglu_plugin=None, _fp8_rowwise_gemm_plugin=None, _qserve_gemm_plugin=None, _identity_plugin=None, _nccl_plugin='auto', _lora_plugin=None, _dora_plugin=False, _weight_only_groupwise_quant_matmul_plugin=None, _weight_only_quant_matmul_plugin=None, _smooth_quant_plugins=True, _smooth_quant_gemm_plugin=None, _layernorm_quantization_plugin=None, _rmsnorm_quantization_plugin=None, _quantize_per_token_plugin=False, _quantize_tensor_plugin=False, _moe_plugin='auto', _mamba_conv1d_plugin='auto', _low_latency_gemm_plugin=None, _low_latency_gemm_swiglu_plugin=None, _gemm_allreduce_plugin=None, _context_fmha=True, _bert_context_fmha_fp32_acc=False, _paged_kv_cache=None, _remove_input_padding=True, _norm_quant_fusion=False, _reduce_fusion=False, _user_buffer=False, _tokens_per_block=32, _use_paged_context_fmha=True, _use_fp8_context_fmha=True, _fuse_fp4_quant=False, _multiple_profiles=False, _paged_state=True, _streamingllm=False, _manage_weights=False, _use_fused_mlp=True, _pp_reduce_scatter=False), use_strip_plan=False, max_encoder_input_len=1024, dry_run=False, visualize_network=None, monitor_memory=False, use_mrope=False), 'kv_cache_config': KvCacheConfig(enable_block_reuse=True, max_tokens=None, max_attention_window=None, sink_token_length=None, free_gpu_memory_fraction=0.9, host_cache_size=None, onboard_blocks=True, cross_kv_cache_fraction=None, secondary_offload_min_priority=None, event_buffer_max_size=0, enable_partial_reuse=True, copy_on_partial_reuse=True, use_uvm=False, dtype='auto'), 'gpus_per_node': 4, 'max_num_tokens': 16384, 'max_seq_len': None, 'max_beam_width': 1, 'max_batch_size': 256, 'enable_attention_dp': True, 'disable_overlap_scheduler': False, 'moe_config': MoeConfig(backend='CUTLASS', max_num_tokens=None, load_balancer=None), 'cuda_graph_config': {'max_batch_size': 128, 'enable_padding': True}, 'cache_transceiver_config': {'backend': 'ucx', 'max_tokens_in_buffer': 65536}, 'print_iter_log': False, 'stream_interval': 10}   
+[2m2025-08-14T12:10:49.023228Z[0m [32m INFO[0m [2mmain.init[0m[2m:[0m TensorRT-LLM engine args: {'model': '/nobackup_pfs/gpu_d_09023_t21/models/gpt-oss-120b', 'scheduler_config': SchedulerConfig(capacity_scheduler_policy=<CapacitySchedulerPolicy.GUARANTEED_NO_EVICT: 'GUARANTEED_NO_EVICT'>, context_chunking_policy=None, dynamic_batch_config=DynamicBatchConfig(enable_batch_size_tuning=True, enable_max_num_tokens_tuning=False, dynamic_batch_moving_average_window=128)), 'tensor_parallel_size': 4, 'pipeline_parallel_size': 1, 'moe_expert_parallel_size': 4, 'backend': 'pytorch', 'skip_tokenizer_init': True, 'build_config': BuildConfig(max_input_len=1024, max_seq_len=None, opt_batch_size=8, max_batch_size=32, max_beam_width=1, max_num_tokens=20000, opt_num_tokens=None, max_prompt_embedding_table_size=0, kv_cache_type=None, gather_context_logits=False, gather_generation_logits=False, strongly_typed=True, force_num_profiles=None, profiling_verbosity='layer_names_only', enable_debug_output=False, max_draft_len=0, speculative_decoding_mode=<SpeculativeDecodingMode.NONE: 1>, use_refit=False, input_timing_cache=None, output_timing_cache='model.cache', lora_config=LoraConfig(lora_dir=[], lora_ckpt_source='hf', max_lora_rank=64, lora_target_modules=[], trtllm_modules_to_hf_modules={}, max_loras=None, max_cpu_loras=None), auto_parallel_config=AutoParallelConfig(world_size=1, gpus_per_node=8, cluster_key=None, cluster_info=None, sharding_cost_model=<CostModel.ALPHA_BETA: 'alpha_beta'>, comm_cost_model=<CostModel.ALPHA_BETA: 'alpha_beta'>, enable_pipeline_parallelism=False, enable_shard_unbalanced_shape=False, enable_shard_dynamic_shape=False, enable_reduce_scatter=True, builder_flags=None, debug_mode=False, infer_shape=True, validation_mode=False, same_buffer_io={}, same_spec_io={}, sharded_io_allowlist=[], fill_weights=False, parallel_config_cache=None, profile_cache=None, dump_path=None, debug_outputs=[]), weight_sparsity=False, weight_streaming=False, plugin_config=PluginConfig(_dtype='float16', _bert_attention_plugin='auto', _gpt_attention_plugin='auto', _gemm_plugin=None, _explicitly_disable_gemm_plugin=False, _gemm_swiglu_plugin=None, _fp8_rowwise_gemm_plugin=None, _qserve_gemm_plugin=None, _identity_plugin=None, _nccl_plugin='auto', _lora_plugin=None, _dora_plugin=False, _weight_only_groupwise_quant_matmul_plugin=None, _weight_only_quant_matmul_plugin=None, _smooth_quant_plugins=True, _smooth_quant_gemm_plugin=None, _layernorm_quantization_plugin=None, _rmsnorm_quantization_plugin=None, _quantize_per_token_plugin=False, _quantize_tensor_plugin=False, _moe_plugin='auto', _mamba_conv1d_plugin='auto', _low_latency_gemm_plugin=None, _low_latency_gemm_swiglu_plugin=None, _gemm_allreduce_plugin=None, _context_fmha=True, _bert_context_fmha_fp32_acc=False, _paged_kv_cache=None, _remove_input_padding=True, _norm_quant_fusion=False, _reduce_fusion=False, _user_buffer=False, _tokens_per_block=32, _use_paged_context_fmha=True, _use_fp8_context_fmha=True, _fuse_fp4_quant=False, _multiple_profiles=False, _paged_state=True, _streamingllm=False, _manage_weights=False, _use_fused_mlp=True, _pp_reduce_scatter=False), use_strip_plan=False, max_encoder_input_len=1024, dry_run=False, visualize_network=None, monitor_memory=False, use_mrope=False), 'kv_cache_config': KvCacheConfig(enable_block_reuse=True, max_tokens=None, max_attention_window=None, sink_token_length=None, free_gpu_memory_fraction=0.9, host_cache_size=None, onboard_blocks=True, cross_kv_cache_fraction=None, secondary_offload_min_priority=None, event_buffer_max_size=0, enable_partial_reuse=True, copy_on_partial_reuse=True, use_uvm=False, dtype='auto'), 'gpus_per_node': 4, 'max_num_tokens': 20000, 'max_seq_len': None, 'max_beam_width': 1, 'max_batch_size': 32, 'enable_attention_dp': False, 'disable_overlap_scheduler': True, 'moe_config': MoeConfig(backend='CUTLASS', max_num_tokens=None, load_balancer=None), 'enable_chunked_prefill': True, 'cuda_graph_config': {'max_batch_size': 32, 'enable_padding': True}, 'cache_transceiver_config': {'backend': 'ucx', 'max_tokens_in_buffer': 65536}, 'print_iter_log': False, 'stream_interval': 10}   
+[33;20mrank 0 using MpiPoolSession to spawn MPI processes
+[0m[33;20mrank 0 using MpiPoolSession to spawn MPI processes
+[0m[2025-08-14 12:11:07] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+[2025-08-14 12:11:07] INFO config.py:66: Polars version 1.25.2 available.
+[2025-08-14 12:11:07] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+[2025-08-14 12:11:07] INFO config.py:66: Polars version 1.25.2 available.
+[2025-08-14 12:11:07] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+[2025-08-14 12:11:07] INFO config.py:66: Polars version 1.25.2 available.
+[2025-08-14 12:11:07] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+[2025-08-14 12:11:07] INFO config.py:66: Polars version 1.25.2 available.
+[2025-08-14 12:11:07] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+[2025-08-14 12:11:07] INFO config.py:66: Polars version 1.25.2 available.
+[2025-08-14 12:11:07] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+[2025-08-14 12:11:07] INFO config.py:66: Polars version 1.25.2 available.
+[2025-08-14 12:11:07] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+[2025-08-14 12:11:07] INFO config.py:66: Polars version 1.25.2 available.
+[2025-08-14 12:11:07] INFO config.py:54: PyTorch version 2.8.0a0+5228986c39.nv25.5 available.
+[2025-08-14 12:11:07] INFO config.py:66: Polars version 1.25.2 available.
+Multiple distributions found for package optimum. Picked distribution: optimum
+Multiple distributions found for package optimum. Picked distribution: optimum
+Multiple distributions found for package optimum. Picked distribution: optimum
+Multiple distributions found for package optimum. Picked distribution: optimum
+Multiple distributions found for package optimum. Picked distribution: optimum
+Multiple distributions found for package optimum. Picked distribution: optimum
+Multiple distributions found for package optimum. Picked distribution: optimum
+Multiple distributions found for package optimum. Picked distribution: optimum
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:36: UserWarning: transformers version 4.55.0.dev1 is incompatible with nvidia-modelopt and may cause issues. Please install recommended version with `pip install nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:36: UserWarning: transformers version 4.55.0.dev1 is incompatible with nvidia-modelopt and may cause issues. Please install recommended version with `pip install nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:36: UserWarning: transformers version 4.55.0.dev1 is incompatible with nvidia-modelopt and may cause issues. Please install recommended version with `pip install nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:36: UserWarning: transformers version 4.55.0.dev1 is incompatible with nvidia-modelopt and may cause issues. Please install recommended version with `pip install nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:36: UserWarning: transformers version 4.55.0.dev1 is incompatible with nvidia-modelopt and may cause issues. Please install recommended version with `pip install nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:36: UserWarning: transformers version 4.55.0.dev1 is incompatible with nvidia-modelopt and may cause issues. Please install recommended version with `pip install nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:36: UserWarning: transformers version 4.55.0.dev1 is incompatible with nvidia-modelopt and may cause issues. Please install recommended version with `pip install nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:36: UserWarning: transformers version 4.55.0.dev1 is incompatible with nvidia-modelopt and may cause issues. Please install recommended version with `pip install nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+2025-08-14 12:11:11,745 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+2025-08-14 12:11:11,745 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+2025-08-14 12:11:11,756 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+2025-08-14 12:11:11,791 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+2025-08-14 12:11:11,809 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+2025-08-14 12:11:11,816 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+2025-08-14 12:11:11,823 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+2025-08-14 12:11:11,824 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+[TensorRT-LLM] TensorRT-LLM version: 1.0.0rc5
+[TensorRT-LLM] TensorRT-LLM version: 1.0.0rc5
+[TensorRT-LLM] TensorRT-LLM version: 1.0.0rc5
+[TensorRT-LLM] TensorRT-LLM version: 1.0.0rc5
+[TensorRT-LLM] TensorRT-LLM version: 1.0.0rc5
+[TensorRT-LLM] TensorRT-LLM version: 1.0.0rc5
+[TensorRT-LLM] TensorRT-LLM version: 1.0.0rc5
+[TensorRT-LLM] TensorRT-LLM version: 1.0.0rc5
+[TensorRT-LLM][INFO] Refreshed the MPI local session
+[TensorRT-LLM][INFO] Refreshed the MPI local session
+[TensorRT-LLM][INFO] Refreshed the MPI local session
+[TensorRT-LLM][INFO] Refreshed the MPI local session
+[TensorRT-LLM][INFO] Refreshed the MPI local session
+[TensorRT-LLM][INFO] Refreshed the MPI local session
+[TensorRT-LLM][INFO] Refreshed the MPI local session
+[TensorRT-LLM][INFO] Refreshed the MPI local session
+
+Loading safetensors weights in parallel:   0%|          | 0/15 [00:00<?, ?it/s]
+Loading safetensors weights in parallel:   0%|          | 0/15 [00:00<?, ?it/s]
+Loading safetensors weights in parallel:   0%|          | 0/15 [00:00<?, ?it/s]
+Loading safetensors weights in parallel:   0%|          | 0/15 [00:00<?, ?it/s]
+Loading safetensors weights in parallel:   0%|          | 0/15 [00:00<?, ?it/s]
+Loading safetensors weights in parallel:   0%|          | 0/15 [00:00<?, ?it/s]
+Loading safetensors weights in parallel:   0%|          | 0/15 [00:00<?, ?it/s]
+Loading safetensors weights in parallel:   0%|          | 0/15 [00:00<?, ?it/s]
+Loading safetensors weights in parallel: 100%|██████████| 15/15 [00:00<00:00, 375.82it/s]
+
+Loading weights:   0%|          | 0/801 [00:00<?, ?it/s]
+Loading safetensors weights in parallel: 100%|██████████| 15/15 [00:00<00:00, 509.48it/s]
+
+Loading weights:   0%|          | 0/801 [00:00<?, ?it/s]
+Loading safetensors weights in parallel: 100%|██████████| 15/15 [00:00<00:00, 464.93it/s]
+
+Loading weights:   0%|          | 0/801 [00:00<?, ?it/s]
+Loading safetensors weights in parallel: 100%|██████████| 15/15 [00:00<00:00, 303.88it/s]
+
+Loading weights:   0%|          | 0/801 [00:00<?, ?it/s]
+Loading safetensors weights in parallel: 100%|██████████| 15/15 [00:00<00:00, 292.06it/s]
+
+Loading weights:   0%|          | 0/801 [00:00<?, ?it/s]
+Loading safetensors weights in parallel: 100%|██████████| 15/15 [00:00<00:00, 279.12it/s]
+
+Loading safetensors weights in parallel: 100%|██████████| 15/15 [00:00<00:00, 360.80it/s]
+
+Loading weights:   0%|          | 0/801 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/801 [00:00<?, ?it/s]
+Loading safetensors weights in parallel: 100%|██████████| 15/15 [00:00<00:00, 265.90it/s]
+
+Loading weights:   0%|          | 0/801 [00:00<?, ?it/s]
+Loading weights:   0%|          | 3/801 [00:00<00:56, 14.05it/s]
+Loading weights:   0%|          | 3/801 [00:00<00:50, 15.87it/s]
+Loading weights:   0%|          | 3/801 [00:00<00:54, 14.70it/s]
+Loading weights:   0%|          | 3/801 [00:00<00:57, 13.87it/s]
+Loading weights:   3%|▎         | 24/801 [00:00<00:24, 32.27it/s]
+Loading weights:   3%|▎         | 24/801 [00:00<00:24, 31.73it/s]
+Loading weights:   3%|▎         | 24/801 [00:00<00:24, 32.23it/s]
+Loading weights:   3%|▎         | 24/801 [00:00<00:24, 31.88it/s]
+Loading weights:   3%|▎         | 24/801 [00:00<00:27, 27.82it/s]
+Loading weights:   3%|▎         | 24/801 [00:00<00:27, 27.93it/s]
+Loading weights:   3%|▎         | 24/801 [00:00<00:28, 27.54it/s]
+Loading weights:   3%|▎         | 24/801 [00:00<00:27, 27.95it/s]
+Loading weights:   6%|▌         | 46/801 [00:01<00:24, 30.93it/s]
+Loading weights:   6%|▌         | 46/801 [00:01<00:24, 30.70it/s]
+Loading weights:   6%|▌         | 46/801 [00:01<00:24, 30.94it/s]
+Loading weights:   6%|▌         | 46/801 [00:01<00:24, 30.82it/s]
+Loading weights:   6%|▌         | 46/801 [00:01<00:25, 29.28it/s]
+Loading weights:   6%|▌         | 46/801 [00:01<00:25, 29.63it/s]
+Loading weights:   6%|▌         | 46/801 [00:01<00:25, 29.32it/s]
+Loading weights:   6%|▌         | 46/801 [00:01<00:25, 29.20it/s]
+Loading weights:   8%|▊         | 68/801 [00:02<00:24, 30.43it/s]
+Loading weights:   8%|▊         | 68/801 [00:02<00:24, 30.32it/s]
+Loading weights:   8%|▊         | 68/801 [00:02<00:24, 30.32it/s]
+Loading weights:   8%|▊         | 68/801 [00:02<00:24, 30.24it/s]
+Loading weights:   8%|▊         | 68/801 [00:02<00:24, 30.03it/s]
+Loading weights:   8%|▊         | 68/801 [00:02<00:24, 30.12it/s]
+Loading weights:   8%|▊         | 68/801 [00:02<00:24, 29.85it/s]
+Loading weights:   8%|▊         | 68/801 [00:02<00:24, 29.97it/s]
+Loading weights:  11%|█         | 90/801 [00:02<00:23, 30.41it/s]
+Loading weights:  11%|█         | 90/801 [00:02<00:23, 30.45it/s]
+Loading weights:  11%|█         | 90/801 [00:02<00:23, 30.30it/s]
+Loading weights:  11%|█         | 90/801 [00:02<00:23, 30.42it/s]
+Loading weights:  11%|█         | 90/801 [00:03<00:23, 30.14it/s]
+Loading weights:  11%|█         | 90/801 [00:03<00:23, 30.05it/s]
+Loading weights:  11%|█         | 90/801 [00:03<00:23, 30.18it/s]
+Loading weights:  11%|█         | 90/801 [00:03<00:23, 30.05it/s]
+Loading weights:  14%|█▍        | 112/801 [00:03<00:22, 30.26it/s]
+Loading weights:  14%|█▍        | 112/801 [00:03<00:22, 30.31it/s]
+Loading weights:  14%|█▍        | 112/801 [00:03<00:22, 30.21it/s]
+Loading weights:  14%|█▍        | 112/801 [00:03<00:22, 30.20it/s]
+Loading weights:  14%|█▍        | 112/801 [00:03<00:22, 30.27it/s]
+Loading weights:  14%|█▍        | 112/801 [00:03<00:22, 30.27it/s]
+Loading weights:  14%|█▍        | 112/801 [00:03<00:22, 30.27it/s]
+Loading weights:  14%|█▍        | 112/801 [00:03<00:22, 30.28it/s]
+Loading weights:  17%|█▋        | 134/801 [00:04<00:22, 30.25it/s]
+Loading weights:  17%|█▋        | 134/801 [00:04<00:22, 30.18it/s]
+Loading weights:  17%|█▋        | 134/801 [00:04<00:22, 30.09it/s]
+Loading weights:  17%|█▋        | 134/801 [00:04<00:22, 30.17it/s]
+Loading weights:  17%|█▋        | 134/801 [00:04<00:21, 30.34it/s]
+Loading weights:  17%|█▋        | 134/801 [00:04<00:21, 30.33it/s]
+Loading weights:  17%|█▋        | 134/801 [00:04<00:22, 30.29it/s]
+Loading weights:  17%|█▋        | 134/801 [00:04<00:22, 30.22it/s]
+Loading weights:  19%|█▉        | 156/801 [00:05<00:21, 30.21it/s]
+Loading weights:  19%|█▉        | 156/801 [00:05<00:21, 30.22it/s]
+Loading weights:  19%|█▉        | 156/801 [00:05<00:21, 30.18it/s]
+Loading weights:  19%|█▉        | 156/801 [00:05<00:21, 30.18it/s]
+Loading weights:  19%|█▉        | 156/801 [00:05<00:21, 30.33it/s]
+Loading weights:  19%|█▉        | 156/801 [00:05<00:21, 30.38it/s]
+Loading weights:  19%|█▉        | 156/801 [00:05<00:21, 30.39it/s]
+Loading weights:  19%|█▉        | 156/801 [00:05<00:21, 30.31it/s]
+Loading weights:  22%|██▏       | 178/801 [00:05<00:20, 29.99it/s]
+Loading weights:  22%|██▏       | 178/801 [00:05<00:20, 29.87it/s]
+Loading weights:  22%|██▏       | 178/801 [00:05<00:20, 29.88it/s]
+Loading weights:  22%|██▏       | 178/801 [00:05<00:20, 29.89it/s]
+Loading weights:  22%|██▏       | 178/801 [00:05<00:20, 30.36it/s]
+Loading weights:  22%|██▏       | 178/801 [00:05<00:20, 30.38it/s]
+Loading weights:  22%|██▏       | 178/801 [00:05<00:20, 30.36it/s]
+Loading weights:  22%|██▏       | 178/801 [00:05<00:20, 30.37it/s]
+Loading weights:  25%|██▍       | 200/801 [00:06<00:20, 29.65it/s]
+Loading weights:  25%|██▍       | 200/801 [00:06<00:20, 29.60it/s]
+Loading weights:  25%|██▍       | 200/801 [00:06<00:20, 29.63it/s]
+Loading weights:  25%|██▍       | 200/801 [00:06<00:20, 29.62it/s]
+Loading weights:  25%|██▍       | 200/801 [00:06<00:19, 30.39it/s]
+Loading weights:  25%|██▍       | 200/801 [00:06<00:19, 30.44it/s]
+Loading weights:  25%|██▍       | 200/801 [00:06<00:19, 30.40it/s]
+Loading weights:  25%|██▍       | 200/801 [00:06<00:19, 30.36it/s]
+Loading weights:  28%|██▊       | 222/801 [00:07<00:18, 30.61it/s]
+Loading weights:  28%|██▊       | 222/801 [00:07<00:18, 30.62it/s]
+Loading weights:  28%|██▊       | 222/801 [00:07<00:19, 29.74it/s]
+Loading weights:  28%|██▊       | 222/801 [00:07<00:18, 30.58it/s]
+Loading weights:  28%|██▊       | 222/801 [00:07<00:18, 30.56it/s]
+Loading weights:  28%|██▊       | 222/801 [00:07<00:19, 29.68it/s]
+Loading weights:  28%|██▊       | 222/801 [00:07<00:19, 29.74it/s]
+Loading weights:  28%|██▊       | 222/801 [00:07<00:19, 29.62it/s]
+Loading weights:  30%|███       | 244/801 [00:08<00:18, 29.87it/s]
+Loading weights:  30%|███       | 244/801 [00:08<00:18, 30.44it/s]
+Loading weights:  30%|███       | 244/801 [00:08<00:18, 30.46it/s]
+Loading weights:  30%|███       | 244/801 [00:08<00:18, 29.86it/s]
+Loading weights:  30%|███       | 244/801 [00:08<00:18, 30.47it/s]
+Loading weights:  30%|███       | 244/801 [00:08<00:18, 30.39it/s]
+Loading weights:  30%|███       | 244/801 [00:08<00:18, 29.83it/s]
+Loading weights:  30%|███       | 244/801 [00:08<00:18, 29.84it/s]
+Loading weights:  33%|███▎      | 266/801 [00:08<00:17, 30.41it/s]
+Loading weights:  33%|███▎      | 266/801 [00:08<00:17, 30.35it/s]
+Loading weights:  33%|███▎      | 266/801 [00:08<00:17, 29.91it/s]
+Loading weights:  33%|███▎      | 266/801 [00:08<00:17, 29.88it/s]
+Loading weights:  33%|███▎      | 266/801 [00:08<00:17, 30.30it/s]
+Loading weights:  33%|███▎      | 266/801 [00:08<00:17, 30.27it/s]
+Loading weights:  33%|███▎      | 266/801 [00:08<00:17, 29.88it/s]
+Loading weights:  33%|███▎      | 266/801 [00:08<00:17, 29.96it/s]
+Loading weights:  36%|███▌      | 288/801 [00:09<00:16, 30.23it/s]
+Loading weights:  36%|███▌      | 288/801 [00:09<00:16, 30.24it/s]
+Loading weights:  36%|███▌      | 288/801 [00:09<00:17, 29.97it/s]
+Loading weights:  36%|███▌      | 288/801 [00:09<00:17, 30.10it/s]
+Loading weights:  36%|███▌      | 288/801 [00:09<00:17, 29.85it/s]
+Loading weights:  36%|███▌      | 288/801 [00:09<00:17, 30.00it/s]
+Loading weights:  36%|███▌      | 288/801 [00:09<00:17, 30.15it/s]
+Loading weights:  36%|███▌      | 288/801 [00:09<00:17, 29.85it/s]
+Loading weights:  39%|███▊      | 310/801 [00:10<00:16, 30.29it/s]
+Loading weights:  39%|███▊      | 310/801 [00:10<00:16, 30.09it/s]
+Loading weights:  39%|███▊      | 310/801 [00:10<00:16, 30.25it/s]
+Loading weights:  39%|███▊      | 310/801 [00:10<00:16, 30.29it/s]
+Loading weights:  39%|███▊      | 310/801 [00:10<00:16, 30.08it/s]
+Loading weights:  39%|███▊      | 310/801 [00:10<00:16, 30.27it/s]
+Loading weights:  39%|███▊      | 310/801 [00:10<00:16, 30.07it/s]
+Loading weights:  39%|███▊      | 310/801 [00:10<00:16, 30.12it/s]
+Loading weights:  41%|████▏     | 332/801 [00:11<00:15, 30.00it/s]
+Loading weights:  41%|████▏     | 332/801 [00:11<00:15, 29.83it/s]
+Loading weights:  41%|████▏     | 332/801 [00:11<00:15, 29.94it/s]
+Loading weights:  41%|████▏     | 332/801 [00:11<00:15, 29.86it/s]
+Loading weights:  41%|████▏     | 332/801 [00:11<00:15, 30.00it/s]
+Loading weights:  41%|████▏     | 332/801 [00:11<00:15, 29.99it/s]
+Loading weights:  41%|████▏     | 332/801 [00:11<00:15, 29.86it/s]
+Loading weights:  41%|████▏     | 332/801 [00:11<00:15, 29.87it/s]
+Loading weights:  44%|████▍     | 354/801 [00:11<00:14, 30.15it/s]
+Loading weights:  44%|████▍     | 354/801 [00:11<00:14, 30.07it/s]
+Loading weights:  44%|████▍     | 354/801 [00:11<00:14, 30.07it/s]
+Loading weights:  44%|████▍     | 354/801 [00:11<00:14, 30.13it/s]
+Loading weights:  44%|████▍     | 354/801 [00:11<00:14, 30.04it/s]
+Loading weights:  44%|████▍     | 354/801 [00:11<00:14, 30.01it/s]
+Loading weights:  44%|████▍     | 354/801 [00:11<00:14, 30.11it/s]
+Loading weights:  44%|████▍     | 354/801 [00:11<00:14, 30.05it/s]
+Loading weights:  47%|████▋     | 376/801 [00:12<00:14, 30.07it/s]
+Loading weights:  47%|████▋     | 376/801 [00:12<00:14, 30.01it/s]
+Loading weights:  47%|████▋     | 376/801 [00:12<00:14, 30.01it/s]
+Loading weights:  47%|████▋     | 376/801 [00:12<00:14, 29.94it/s]
+Loading weights:  47%|████▋     | 376/801 [00:12<00:14, 30.05it/s]
+Loading weights:  47%|████▋     | 376/801 [00:12<00:14, 30.01it/s]
+Loading weights:  47%|████▋     | 376/801 [00:12<00:14, 29.97it/s]
+Loading weights:  47%|████▋     | 376/801 [00:12<00:14, 29.86it/s]
+Loading weights:  50%|████▉     | 398/801 [00:13<00:13, 30.35it/s]
+Loading weights:  50%|████▉     | 398/801 [00:13<00:13, 30.38it/s]
+Loading weights:  50%|████▉     | 398/801 [00:13<00:13, 30.31it/s]
+Loading weights:  50%|████▉     | 398/801 [00:13<00:13, 30.29it/s]
+Loading weights:  50%|████▉     | 398/801 [00:13<00:13, 30.33it/s]
+Loading weights:  50%|████▉     | 398/801 [00:13<00:13, 30.20it/s]
+Loading weights:  50%|████▉     | 398/801 [00:13<00:13, 30.30it/s]
+Loading weights:  50%|████▉     | 398/801 [00:13<00:13, 30.19it/s]
+Loading weights:  52%|█████▏    | 420/801 [00:13<00:12, 30.44it/s]
+Loading weights:  52%|█████▏    | 420/801 [00:13<00:12, 30.47it/s]
+Loading weights:  52%|█████▏    | 420/801 [00:13<00:12, 30.47it/s]
+Loading weights:  52%|█████▏    | 420/801 [00:13<00:12, 30.36it/s]
+Loading weights:  52%|█████▏    | 420/801 [00:13<00:12, 30.29it/s]
+Loading weights:  52%|█████▏    | 420/801 [00:13<00:12, 30.34it/s]
+Loading weights:  52%|█████▏    | 420/801 [00:13<00:12, 30.27it/s]
+Loading weights:  52%|█████▏    | 420/801 [00:13<00:12, 30.31it/s]
+Loading weights:  55%|█████▌    | 442/801 [00:14<00:11, 30.59it/s]
+Loading weights:  55%|█████▌    | 442/801 [00:14<00:11, 30.56it/s]
+Loading weights:  55%|█████▌    | 442/801 [00:14<00:11, 30.58it/s]
+Loading weights:  55%|█████▌    | 442/801 [00:14<00:11, 30.57it/s]
+Loading weights:  55%|█████▌    | 442/801 [00:14<00:11, 30.58it/s]
+Loading weights:  55%|█████▌    | 442/801 [00:14<00:11, 30.55it/s]
+Loading weights:  55%|█████▌    | 442/801 [00:14<00:11, 30.52it/s]
+Loading weights:  55%|█████▌    | 442/801 [00:14<00:11, 30.52it/s]
+Loading weights:  58%|█████▊    | 464/801 [00:15<00:11, 30.50it/s]
+Loading weights:  58%|█████▊    | 464/801 [00:15<00:11, 30.46it/s]
+Loading weights:  58%|█████▊    | 464/801 [00:15<00:11, 30.42it/s]
+Loading weights:  58%|█████▊    | 464/801 [00:15<00:11, 30.31it/s]
+Loading weights:  58%|█████▊    | 464/801 [00:15<00:11, 30.29it/s]
+Loading weights:  58%|█████▊    | 464/801 [00:15<00:11, 30.39it/s]
+Loading weights:  58%|█████▊    | 464/801 [00:15<00:11, 30.33it/s]
+Loading weights:  58%|█████▊    | 464/801 [00:15<00:11, 30.27it/s]
+Loading weights:  61%|██████    | 486/801 [00:16<00:10, 30.06it/s]
+Loading weights:  61%|██████    | 486/801 [00:16<00:10, 30.05it/s]
+Loading weights:  61%|██████    | 486/801 [00:16<00:10, 30.01it/s]
+Loading weights:  61%|██████    | 486/801 [00:16<00:10, 30.02it/s]
+Loading weights:  61%|██████    | 486/801 [00:16<00:10, 30.05it/s]
+Loading weights:  61%|██████    | 486/801 [00:16<00:10, 30.00it/s]
+Loading weights:  61%|██████    | 486/801 [00:16<00:10, 30.01it/s]
+Loading weights:  61%|██████    | 486/801 [00:16<00:10, 29.98it/s]
+Loading weights:  63%|██████▎   | 508/801 [00:16<00:09, 29.73it/s]
+Loading weights:  63%|██████▎   | 508/801 [00:16<00:09, 29.73it/s]
+Loading weights:  63%|██████▎   | 508/801 [00:16<00:09, 29.68it/s]
+Loading weights:  63%|██████▎   | 508/801 [00:16<00:09, 29.72it/s]
+Loading weights:  63%|██████▎   | 508/801 [00:16<00:09, 29.66it/s]
+Loading weights:  63%|██████▎   | 508/801 [00:16<00:09, 29.69it/s]
+Loading weights:  63%|██████▎   | 508/801 [00:16<00:09, 29.54it/s]
+Loading weights:  63%|██████▎   | 508/801 [00:16<00:09, 29.62it/s]
+Loading weights:  66%|██████▌   | 530/801 [00:17<00:09, 29.51it/s]
+Loading weights:  66%|██████▌   | 530/801 [00:17<00:09, 29.47it/s]
+Loading weights:  66%|██████▌   | 530/801 [00:17<00:09, 29.47it/s]
+Loading weights:  66%|██████▌   | 530/801 [00:17<00:09, 29.48it/s]
+Loading weights:  66%|██████▌   | 530/801 [00:17<00:09, 29.52it/s]
+Loading weights:  66%|██████▌   | 530/801 [00:17<00:09, 29.43it/s]
+Loading weights:  66%|██████▌   | 530/801 [00:17<00:09, 29.37it/s]
+Loading weights:  66%|██████▌   | 530/801 [00:17<00:09, 29.40it/s]
+Loading weights:  69%|██████▉   | 552/801 [00:18<00:08, 29.85it/s]
+Loading weights:  69%|██████▉   | 552/801 [00:18<00:08, 29.88it/s]
+Loading weights:  69%|██████▉   | 552/801 [00:18<00:08, 29.82it/s]
+Loading weights:  69%|██████▉   | 552/801 [00:18<00:08, 29.76it/s]
+Loading weights:  69%|██████▉   | 552/801 [00:18<00:08, 29.76it/s]
+Loading weights:  69%|██████▉   | 552/801 [00:18<00:08, 29.73it/s]
+Loading weights:  69%|██████▉   | 552/801 [00:18<00:08, 29.72it/s]
+Loading weights:  69%|██████▉   | 552/801 [00:18<00:08, 29.66it/s]
+Loading weights:  72%|███████▏  | 574/801 [00:19<00:07, 30.11it/s]
+Loading weights:  72%|███████▏  | 574/801 [00:19<00:07, 30.10it/s]
+Loading weights:  72%|███████▏  | 574/801 [00:19<00:07, 30.09it/s]
+Loading weights:  72%|███████▏  | 574/801 [00:19<00:07, 30.09it/s]
+Loading weights:  72%|███████▏  | 574/801 [00:19<00:07, 30.05it/s]
+Loading weights:  72%|███████▏  | 574/801 [00:19<00:07, 30.04it/s]
+Loading weights:  72%|███████▏  | 574/801 [00:19<00:07, 30.11it/s]
+Loading weights:  72%|███████▏  | 574/801 [00:19<00:07, 30.02it/s]
+Loading weights:  74%|███████▍  | 596/801 [00:19<00:06, 30.21it/s]
+Loading weights:  74%|███████▍  | 596/801 [00:19<00:06, 30.18it/s]
+Loading weights:  74%|███████▍  | 596/801 [00:19<00:06, 30.17it/s]
+Loading weights:  74%|███████▍  | 596/801 [00:19<00:06, 30.20it/s]
+Loading weights:  74%|███████▍  | 596/801 [00:19<00:06, 30.11it/s]
+Loading weights:  74%|███████▍  | 596/801 [00:19<00:06, 30.16it/s]
+Loading weights:  74%|███████▍  | 596/801 [00:19<00:06, 30.10it/s]
+Loading weights:  74%|███████▍  | 596/801 [00:19<00:06, 30.12it/s]
+Loading weights:  77%|███████▋  | 618/801 [00:20<00:06, 30.17it/s]
+Loading weights:  77%|███████▋  | 618/801 [00:20<00:06, 30.15it/s]
+Loading weights:  77%|███████▋  | 618/801 [00:20<00:06, 30.13it/s]
+Loading weights:  77%|███████▋  | 618/801 [00:20<00:06, 30.16it/s]
+Loading weights:  77%|███████▋  | 618/801 [00:20<00:06, 30.22it/s]
+Loading weights:  77%|███████▋  | 618/801 [00:20<00:06, 30.17it/s]
+Loading weights:  77%|███████▋  | 618/801 [00:20<00:06, 30.16it/s]
+Loading weights:  77%|███████▋  | 618/801 [00:20<00:06, 30.02it/s]
+Loading weights:  80%|███████▉  | 640/801 [00:21<00:05, 30.00it/s]
+Loading weights:  80%|███████▉  | 640/801 [00:21<00:05, 29.97it/s]
+Loading weights:  80%|███████▉  | 640/801 [00:21<00:05, 29.97it/s]
+Loading weights:  80%|███████▉  | 640/801 [00:21<00:05, 29.99it/s]
+Loading weights:  80%|███████▉  | 640/801 [00:21<00:05, 29.97it/s]
+Loading weights:  80%|███████▉  | 640/801 [00:21<00:05, 29.94it/s]
+Loading weights:  80%|███████▉  | 640/801 [00:21<00:05, 29.84it/s]
+Loading weights:  80%|███████▉  | 640/801 [00:21<00:05, 29.93it/s]
+Loading weights:  83%|████████▎ | 662/801 [00:22<00:04, 29.94it/s]
+Loading weights:  83%|████████▎ | 662/801 [00:22<00:04, 29.92it/s]
+Loading weights:  83%|████████▎ | 662/801 [00:22<00:04, 29.91it/s]
+Loading weights:  83%|████████▎ | 662/801 [00:22<00:04, 29.98it/s]
+Loading weights:  83%|████████▎ | 662/801 [00:22<00:04, 29.94it/s]
+Loading weights:  83%|████████▎ | 662/801 [00:22<00:04, 29.94it/s]
+Loading weights:  83%|████████▎ | 662/801 [00:22<00:04, 29.97it/s]
+Loading weights:  83%|████████▎ | 662/801 [00:22<00:04, 29.82it/s]
+Loading weights:  85%|████████▌ | 684/801 [00:22<00:03, 29.74it/s]
+Loading weights:  85%|████████▌ | 684/801 [00:22<00:03, 29.79it/s]
+Loading weights:  85%|████████▌ | 684/801 [00:22<00:03, 29.72it/s]
+Loading weights:  85%|████████▌ | 684/801 [00:22<00:03, 29.59it/s]
+Loading weights:  85%|████████▌ | 684/801 [00:22<00:03, 29.55it/s]
+Loading weights:  85%|████████▌ | 684/801 [00:22<00:03, 29.61it/s]
+Loading weights:  85%|████████▌ | 684/801 [00:22<00:03, 29.53it/s]
+Loading weights:  85%|████████▌ | 684/801 [00:22<00:03, 29.67it/s]
+Loading weights:  88%|████████▊ | 706/801 [00:23<00:03, 29.54it/s]
+Loading weights:  88%|████████▊ | 706/801 [00:23<00:03, 29.52it/s]
+Loading weights:  88%|████████▊ | 706/801 [00:23<00:03, 29.43it/s]
+Loading weights:  88%|████████▊ | 706/801 [00:23<00:03, 29.41it/s]
+Loading weights:  88%|████████▊ | 706/801 [00:23<00:03, 29.41it/s]
+Loading weights:  88%|████████▊ | 706/801 [00:23<00:03, 29.50it/s]
+Loading weights:  88%|████████▊ | 706/801 [00:23<00:03, 29.42it/s]
+Loading weights:  88%|████████▊ | 706/801 [00:23<00:03, 29.47it/s]
+Loading weights:  91%|█████████ | 728/801 [00:24<00:02, 29.54it/s]
+Loading weights:  91%|█████████ | 728/801 [00:24<00:02, 29.52it/s]
+Loading weights:  91%|█████████ | 728/801 [00:24<00:02, 29.50it/s]
+Loading weights:  91%|█████████ | 728/801 [00:24<00:02, 29.52it/s]
+Loading weights:  91%|█████████ | 728/801 [00:24<00:02, 29.54it/s]
+Loading weights:  91%|█████████ | 728/801 [00:24<00:02, 29.41it/s]
+Loading weights:  91%|█████████ | 728/801 [00:24<00:02, 29.45it/s]
+Loading weights:  91%|█████████ | 728/801 [00:24<00:02, 29.29it/s]
+Loading weights:  94%|█████████▎| 750/801 [00:25<00:01, 29.80it/s]
+Loading weights:  94%|█████████▎| 750/801 [00:24<00:01, 29.83it/s]
+Loading weights:  94%|█████████▎| 750/801 [00:25<00:01, 29.68it/s]
+Loading weights:  94%|█████████▎| 750/801 [00:25<00:01, 29.66it/s]
+Loading weights:  94%|█████████▎| 750/801 [00:25<00:01, 29.63it/s]
+Loading weights:  94%|█████████▎| 750/801 [00:25<00:01, 29.74it/s]
+Loading weights:  94%|█████████▎| 750/801 [00:25<00:01, 29.65it/s]
+Loading weights:  94%|█████████▎| 750/801 [00:25<00:01, 29.67it/s]
+Loading weights:  96%|█████████▋| 772/801 [00:25<00:00, 30.12it/s]
+Loading weights:  96%|█████████▋| 772/801 [00:25<00:00, 30.13it/s]
+Loading weights:  96%|█████████▋| 772/801 [00:25<00:00, 30.03it/s]
+Loading weights:  96%|█████████▋| 772/801 [00:25<00:00, 30.06it/s]
+Loading weights:  96%|█████████▋| 772/801 [00:25<00:00, 30.11it/s]
+Loading weights:  96%|█████████▋| 772/801 [00:25<00:00, 30.09it/s]
+Loading weights:  96%|█████████▋| 772/801 [00:25<00:00, 30.02it/s]
+Loading weights:  96%|█████████▋| 772/801 [00:25<00:00, 30.07it/s]
+Loading weights:  99%|█████████▉| 794/801 [00:26<00:00, 30.06it/s]
+Loading weights:  99%|█████████▉| 794/801 [00:26<00:00, 30.02it/s]
+Loading weights:  99%|█████████▉| 794/801 [00:26<00:00, 30.02it/s]
+Loading weights:  99%|█████████▉| 794/801 [00:26<00:00, 29.97it/s]
+Loading weights:  99%|█████████▉| 794/801 [00:26<00:00, 29.97it/s]
+Loading weights:  99%|█████████▉| 794/801 [00:26<00:00, 29.99it/s]
+Loading weights:  99%|█████████▉| 794/801 [00:26<00:00, 29.93it/s]
+Loading weights:  99%|█████████▉| 794/801 [00:26<00:00, 29.92it/s]
+Loading weights: 100%|██████████| 801/801 [00:26<00:00, 30.21it/s]
+
+Loading weights: 100%|██████████| 801/801 [00:26<00:00, 30.19it/s]
+
+Loading weights: 100%|██████████| 801/801 [00:26<00:00, 30.20it/s]
+
+Loading weights: 100%|██████████| 801/801 [00:26<00:00, 30.19it/s]
+Model init total -- 31.04s
+Model init total -- 31.04s
+Model init total -- 30.49s
+Model init total -- 31.05s
+
+Loading weights: 100%|█████████▉| 799/801 [00:26<00:00, 29.31it/s]
+Loading weights: 100%|██████████| 801/801 [00:26<00:00, 30.02it/s]
+
+Loading weights: 100%|█████████▉| 799/801 [00:26<00:00, 29.38it/s]
+Loading weights: 100%|██████████| 801/801 [00:26<00:00, 30.03it/s]
+
+Loading weights: 100%|█████████▉| 799/801 [00:26<00:00, 29.25it/s]
+Loading weights: 100%|██████████| 801/801 [00:26<00:00, 30.05it/s]
+
+Loading weights: 100%|█████████▉| 799/801 [00:26<00:00, 29.17it/s]
+Loading weights: 100%|██████████| 801/801 [00:26<00:00, 30.02it/s]
+Model init total -- 30.64s
+Model init total -- 31.19s
+Model init total -- 31.20s
+Model init total -- 31.20s
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 0.34 GiB for max tokens in paged KV cache (20032).
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 0.34 GiB for max tokens in paged KV cache (20032).
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 0.34 GiB for max tokens in paged KV cache (20032).
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 0.34 GiB for max tokens in paged KV cache (20032).
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:369229824, mPreAllocBufferSize:738459648,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:369229824, mPreAllocBufferSize:738459648,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:369229824, mPreAllocBufferSize:738459648,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:369229824, mPreAllocBufferSize:738459648,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 4.51 GiB for max tokens in paged KV cache (65664).
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 4.51 GiB for max tokens in paged KV cache (65664).
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 4.51 GiB for max tokens in paged KV cache (65664).
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 4.51 GiB for max tokens in paged KV cache (65664).
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:4831838208, mPreAllocBufferSize:9663676416,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:4831838208, mPreAllocBufferSize:9663676416,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:4831838208, mPreAllocBufferSize:9663676416,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:4831838208, mPreAllocBufferSize:9663676416,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+2025-08-14 12:11:48,726 - INFO - flashinfer.jit: Loading JIT ops: norm
+2025-08-14 12:11:48,729 - INFO - flashinfer.jit: Loading JIT ops: norm
+2025-08-14 12:11:48,736 - INFO - flashinfer.jit: Loading JIT ops: norm
+2025-08-14 12:11:48,737 - INFO - flashinfer.jit: Loading JIT ops: norm
+2025-08-14 12:11:48,739 - INFO - flashinfer.jit: Finished loading JIT ops: norm
+2025-08-14 12:11:48,790 - INFO - flashinfer.jit: Finished loading JIT ops: norm
+2025-08-14 12:11:48,850 - INFO - flashinfer.jit: Finished loading JIT ops: norm
+2025-08-14 12:11:48,900 - INFO - flashinfer.jit: Finished loading JIT ops: norm
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 167939584 bytes                                                                                                                     
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 167939584 bytes                                                                                                                     
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 167939584 bytes                                                                                                                     
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 167939584 bytes                                                                                                                     
+[TensorRT-LLM][INFO] Detecting local TP group for rank 0                                                                                                                                                                              
+[TensorRT-LLM][INFO] Detecting local TP group for rank 2                                                                                                                                                                              
+[TensorRT-LLM][INFO] Detecting local TP group for rank 1                                                                                                                                                                              
+[TensorRT-LLM][INFO] Detecting local TP group for rank 3                                                                                                                                                                              
+[TensorRT-LLM][INFO] TP group is intra-node for rank 3                                                                                                                                                                                
+[TensorRT-LLM][INFO] TP group is intra-node for rank 0                                                                                                                                                                                
+[TensorRT-LLM][INFO] TP group is intra-node for rank 2                                                                                                                                                                                
+[TensorRT-LLM][INFO] TP group is intra-node for rank 1                                                                                                                                                                                
+2025-08-14 12:11:53,528 - INFO - flashinfer.jit: Loading JIT ops: norm                                                                                                                                                                
+2025-08-14 12:11:53,542 - INFO - flashinfer.jit: Loading JIT ops: norm                                                                                                                                                                
+2025-08-14 12:11:53,544 - INFO - flashinfer.jit: Finished loading JIT ops: norm                                                                                                                                                       
+2025-08-14 12:11:53,547 - INFO - flashinfer.jit: Loading JIT ops: norm                                                                                                                                                                
+2025-08-14 12:11:53,548 - INFO - flashinfer.jit: Loading JIT ops: norm                                                                                                                                                                
+2025-08-14 12:11:53,559 - INFO - flashinfer.jit: Finished loading JIT ops: norm                                                                                                                                                       
+2025-08-14 12:11:53,603 - INFO - flashinfer.jit: Finished loading JIT ops: norm                                                                                                                                                       
+2025-08-14 12:11:53,659 - INFO - flashinfer.jit: Finished loading JIT ops: norm                                                                                                                                                       
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 74679424 bytes                                                                                                                      
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 74679424 bytes                                                                                                                      
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 74679424 bytes                                                                                                                      
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 74679424 bytes                                                                                                                      
+[TensorRT-LLM][INFO] Number of tokens per block: 32.                                                                                                                                                                                  
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 139.93 GiB for max tokens in paged KV cache (8151424).                                                                                                                                
+[TensorRT-LLM][INFO] Number of tokens per block: 32.                                                                                                                                                                                  
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 139.93 GiB for max tokens in paged KV cache (8151424).                                                                                                                                
+[TensorRT-LLM][INFO] Number of tokens per block: 32.                                                                                                                                                                                  
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 139.93 GiB for max tokens in paged KV cache (8151424).                                                                                                                                
+[TensorRT-LLM][INFO] Number of tokens per block: 32.                                                                                                                                                                                  
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 139.93 GiB for max tokens in paged KV cache (8151424).
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:1207959552, mPreAllocBufferSize:2415919104,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7       
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:1207959552, mPreAllocBufferSize:2415919104,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:1207959552, mPreAllocBufferSize:2415919104,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:1207959552, mPreAllocBufferSize:2415919104,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 74679424 bytes
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 74679424 bytes
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 74679424 bytes
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 74679424 bytes
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 125.94 GiB for max tokens in paged KV cache (1834080).
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 125.94 GiB for max tokens in paged KV cache (1834080).
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 125.94 GiB for max tokens in paged KV cache (1834080).
+[TensorRT-LLM][INFO] Number of tokens per block: 32.
+[TensorRT-LLM][INFO] [MemUsageChange] Allocated 125.94 GiB for max tokens in paged KV cache (1834080).
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:4831838208, mPreAllocBufferSize:9663676416,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:4831838208, mPreAllocBufferSize:9663676416,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:4831838208, mPreAllocBufferSize:9663676416,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] CacheTransBufferManager: mMaxNumTokens:65536, mRecvBufferCount:1, mSendBufferCount:1,mTransferBufferSize:4831838208, mPreAllocBufferSize:9663676416,mOnlyUseDynamicBuffer:0 mUseFabricMemory:0 mDataType:7
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][INFO] UCX Connection Manager created
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 167939584 bytes
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 167939584 bytes
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 167939584 bytes
+[TensorRT-LLM][WARNING] Attention workspace size is not enough, increase the size from 0 bytes to 167939584 bytes
+2025-08-14T12:12:06.965121Z ERROR engine.get_llm_engine: Error in engine context: Failed uploading to bucket / object store gpt-oss-120b/tokenizer.json: failed publishing object chunks: failed getting chunk ack: timed out: didn't 
+receive ack in time   
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main 
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/local/lib/python3.12/dist-packages/dynamo/trtllm/__main__.py", line 6, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/dynamo/trtllm/main.py", line 225, in main
+    uvloop.run(worker())
+  File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 109, in run
+    return __asyncio.run(
+           ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+  File "/usr/local/lib/python3.12/dist-packages/uvloop/__init__.py", line 61, in wrapper
+    return await main
+           ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/dynamo/runtime/__init__.py", line 41, in wrapper
+    await func(runtime, *args, **kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/dynamo/trtllm/main.py", line 65, in worker
+    await init(runtime, config)
+  File "/usr/local/lib/python3.12/dist-packages/dynamo/trtllm/main.py", line 183, in init
+    await register_llm(
+Exception: Failed uploading to bucket / object store gpt-oss-120b/tokenizer.json: failed publishing object chunks: failed getting chunk ack: timed out: didn't receive ack in time
+
